@@ -27,7 +27,7 @@
     const entered=$('email').value.trim();
     const r=await post('challenge',{email:entered});
     if(r.status===202&&typeof r.body?.challenge==='string'&&guid.test(r.body.challenge)){
-      challenge=r.body.challenge; email=entered; status('If your account is eligible, a six-digit code has been requested. Check your email. No deletion request has been submitted.');
+      challenge=r.body.challenge; email=entered; status('If your account is eligible, a six-digit code has been requested. Check your inbox and Spam or Junk folder for the verification code. No deletion request has been submitted.');
     }else if(r.status===429){status('Too many attempts. Please wait before trying again.');}
     else if(r.status===400){status('Check the email format and try again.');}
     else{status('Verification service unavailable or response not confirmed. No success can be reported. Please try later or contact support.');}
